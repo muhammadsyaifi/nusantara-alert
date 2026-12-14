@@ -2634,3 +2634,106 @@ body.busy { overflow: hidden; }
     transition-duration: .01ms !important;
   }
 }
+
+/* ==========================================================================
+   PERBAIKAN RESPONSIF LANJUTAN (SEMUA PERANGKAT)
+   Akar masalah: kolom grid "1fr" tidak boleh menyusut lebih kecil dari isinya
+   (min-width:auto), sehingga kartu melebar melewati layar HP. Perbaikan ini
+   memakai minmax(0,1fr) dan min-width:0 agar semua konten ikut lebar layar.
+   ========================================================================== */
+img, svg, video, canvas, iframe { max-width: 100%; }
+img, video { height: auto; }
+
+.app-main, .content-viewport, .view,
+.main-dashboard-grid > *, .detail-grid-layout > *, .about-grid > *,
+.stat-cards-row > *, .param-cards-grid > *, .eg > *,
+.side-panel-column > *, .map-panel-card, .recent-events-card,
+.priority-alert-box, .rec-item, .rec-item-info {
+  min-width: 0;
+}
+
+.rec-item-info b, .rec-item-info small, .pab-headline, .pab-location,
+.mc-title, .sb-name, .sb-tagline {
+  overflow-wrap: anywhere;
+}
+
+/* Tabel / blok lebar bisa digeser di dalam wadahnya, bukan melebarkan halaman */
+.view table { display: block; max-width: 100%; overflow-x: auto; }
+.view pre, .view code { max-width: 100%; overflow-x: auto; }
+
+@media (max-width: 1100px) {
+  .main-dashboard-grid,
+  .detail-grid-layout,
+  .about-grid { grid-template-columns: minmax(0, 1fr); }
+  .stat-cards-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* TABLET & HP (<= 860px): header ringkas, tidak pernah melebihi layar */
+@media (max-width: 860px) {
+  .app-header { gap: 8px; }
+  .mobile-menu-btn { flex: none; }
+  .top-search { flex: 1 1 0; min-width: 0; width: auto; }
+  .top-search input { padding-right: 14px; min-width: 0; }
+  .header-actions { gap: 8px; min-width: 0; }
+  .sidebar { width: min(280px, 84vw); }
+}
+
+/* HP (<= 768px) */
+@media (max-width: 768px) {
+  .app-header { padding-left: max(10px, env(safe-area-inset-left, 0px)); padding-right: max(10px, env(safe-area-inset-right, 0px)); }
+  .ibtn { width: 36px; height: 36px; }
+  .mobile-menu-btn { width: 36px; height: 36px; }
+  .status-pill { padding: 5px 9px; }
+  .status-txt b { font-size: 11px; max-width: 74px; overflow: hidden; text-overflow: ellipsis; }
+  .stat-cards-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .param-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eg { grid-template-columns: minmax(0, 1fr); }
+  .hero-text-side, .hero-card h1, .hero-card h2 { max-width: 100%; }
+}
+
+/* HP kecil (<= 480px): pil status jadi penanda titik agar header muat di 320px */
+@media (max-width: 480px) {
+  .status-pill { padding: 0; width: 36px; height: 36px; justify-content: center; }
+  .status-pill .status-txt { display: none; }
+  .header-actions { gap: 6px; }
+  .app-header { gap: 6px; }
+  .content-viewport { padding-left: max(10px, env(safe-area-inset-left, 0px)); padding-right: max(10px, env(safe-area-inset-right, 0px)); }
+}
+
+@media (max-width: 420px) {
+  .param-cards-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Layar sentuh: area ketuk cukup besar */
+@media (pointer: coarse) {
+  .sb-item, .rec-item, .ibtn, .mobile-menu-btn { min-height: 44px; }
+  .ibtn, .mobile-menu-btn { min-width: 36px; }
+}
+
+/* Layar sangat lebar (TV / monitor besar): batasi lebar konten agar nyaman dibaca */
+@media (min-width: 1700px) {
+  .content-viewport { max-width: 1560px; width: 100%; margin-inline: auto; }
+}
+
+/* Petunjuk peta: teks desktop vs. teks sentuh (sebelumnya tampil bersamaan) */
+.hint-t { display: none; }
+@media (hover: none), (max-width: 768px) {
+  .hint-d { display: none; }
+  .hint-t { display: inline; }
+}
+.map-card-strip { gap: 10px; flex-wrap: wrap; }
+.map-card-strip > span:first-child { min-width: 0; flex: 1 1 180px; }
+
+/* Legenda peta ringkas di HP: 2 kolom, lebih kecil, tidak menutupi peta */
+@media (max-width: 768px) {
+  .map-legend-overlay {
+    left: 8px; right: 8px; top: auto; bottom: 8px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px 8px; padding: 6px 8px; font-size: 9.5px;
+    max-width: none;
+  }
+  .map-left-controls { top: 8px; }
+}
+@media (max-width: 380px) {
+  .map-legend-overlay { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
