@@ -59,3 +59,29 @@
 
 .ex-bar select{padding:8px 10px;border:1px solid var(--line-bold);border-radius:10px;background:var(--card-bg);color:var(--ink);font:inherit;font-size:13px;max-width:100%}
 .ex-bnn{padding:0 14px 10px;margin:0;color:var(--red)}.ex-bnn:empty{display:none}
+
+/* Risiko RBI 2023 (BNPB): mode peta, profil provinsi, kabupaten/kota */
+.ex-rbi-hz,.rb-sel{max-width:100%;min-height:36px;border:1px solid var(--line-bold);border-radius:10px;background:var(--card-bg);color:var(--ink);padding:6px 10px;font:inherit;font-size:13px}
+.rb-sel{width:100%;margin:2px 0 8px}
+.rb-capl{margin:4px 0 8px}
+.rb-cap{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid transparent}
+.rb-cap.rendah{background:rgba(224,75,63,.16);border-color:rgba(224,75,63,.45)}
+.rb-cap.sedang{background:rgba(242,208,74,.25);border-color:rgba(200,160,20,.5)}
+.rb-cap.tinggi{background:rgba(34,197,94,.18);border-color:rgba(22,163,74,.5)}
+.rb-list{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.rb-row,.rb-kb{display:block;width:100%;min-width:0;text-align:left;border:1px solid var(--line);background:var(--card-bg);color:var(--ink);border-radius:10px;padding:8px 10px;cursor:pointer;font:inherit}
+.rb-row:hover,.rb-kb:hover{border-color:var(--primary)}
+.rb-row.on{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-border)}
+.rb-row b,.rb-kb b{font-size:13px;overflow-wrap:anywhere}
+.rb-row small,.rb-kb small{display:block;margin-top:2px;font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.rb-bar{display:flex;height:7px;margin-top:6px;border-radius:99px;overflow:hidden;background:var(--line)}
+.rb-bar i{display:block;height:100%}
+.rb-bar .r{background:#9bd4a8}.rb-bar .s{background:#f2d04a}.rb-bar .t{background:#e04b3f}
+.rb-det{margin:10px 0;padding:10px;border-radius:10px;background:var(--card-subtle)}
+.rb-det>b{font-size:13px}
+.rb-grid{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px 8px;margin-top:8px;font-size:11.5px;align-items:baseline}
+.rb-grid span{min-width:0;overflow-wrap:anywhere;text-align:right}
+.rb-grid span:nth-child(4n+1){text-align:left;color:var(--muted)}
+.rb-grid span:nth-child(-n+4){font-weight:700;color:var(--muted)}
+.rb-kl{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+@media(max-width:860px){.ex-rbi-hz{flex:1 1 100%}.rb-grid{font-size:11px;gap:4px 6px}}

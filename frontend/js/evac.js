@@ -83,22 +83,24 @@ function loadLeaf(){return window.L?Promise.resolve():new Promise(function(ok,no
 /* ---------- Kerangka halaman ---------- */
 function build(){
   S.built=1;
-  $("v-evac").innerHTML='<div class="head"><div><h1>Peta Jalur Evakuasi</h1><p class="muted">Peta 38 provinsi dengan status peringatan bencana terbaru. Pilih provinsi untuk melihat titik kumpul, fasilitas darurat, dan garis rute jalan evakuasi di wilayah itu.</p></div></div>'+
+  $("v-evac").innerHTML='<div class="head"><div><h1>Peta Jalur Evakuasi</h1><p class="muted">Peta 38 provinsi dengan status peringatan bencana terbaru. Pilih provinsi untuk melihat titik kumpul, fasilitas darurat, garis rute jalan evakuasi, dan profil risiko bencananya (data BNPB RBI 2023). Mode Risiko RBI 2023 mewarnai peta menurut jiwa yang terpapar risiko tinggi.</p></div></div>'+
   '<div class="card ex-banner" id="ex-banner"></div>'+
   '<div class="ex-grid"><div class="card ex-card" id="ex-card">'+
-    '<div class="ex-bar"><div class="seg" id="ex-mode"><button data-m="wilayah" class="on">Warna wilayah</button><button data-m="alert">Tingkat peringatan</button></div>'+
+    '<div class="ex-bar"><div class="seg" id="ex-mode"><button data-m="wilayah" class="on">Warna wilayah</button><button data-m="alert">Tingkat peringatan</button><button data-m="rbi">Risiko RBI 2023</button></div><select id="ex-rbi-hz" class="ex-rbi-hz" hidden aria-label="Jenis bahaya RBI 2023">'+RBZ.map(function(h){return'<option value="'+h[0]+'">'+h[1]+'</option>'}).join("")+'</select>'+
     '<label class="ex-chk"><input type="checkbox" id="ex-ev" checked> Kejadian</label><label class="ex-chk"><input type="checkbox" id="ex-tl"> Peta jalan</label><label class="ex-chk" title="Layanan peta resmi BNPB (InaRISK)"><input type="checkbox" id="ex-bn" checked> Jalur resmi BNPB</label><select id="ex-hz" aria-label="Lapisan bahaya InaRISK">'+BN_HAZ.map(function(h){return'<option value="'+h[0]+'">'+h[1]+'</option>'}).join("")+'</select>'+
     '<button class="btn" id="ex-me">📍 Lokasiku</button><button class="btn" id="ex-all">Muat jalur provinsi berperingatan</button><button class="btn" id="ex-reset">Seluruh Indonesia</button><button class="btn" id="ex-fs" aria-label="Layar penuh">⤢</button></div>'+
     '<div class="ex-mapwrap"><div id="ex-map" class="ex-map"></div></div>'+
     '<div class="ex-leg" id="ex-leg"></div><p class="muted sm ex-bnn" id="ex-bnn"></p></div>'+
   '<aside class="card ex-side" id="ex-side"></aside></div>'+
-  '<div class="card ex-src"><h4>Sumber dan batasan</h4><p class="muted sm">Batas provinsi: <a href="https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces" target="_blank" rel="noopener">Indonesia GeoJSON &amp; TopoJSON Maps (38 Provinces)</a>, CC BY 4.0 (disederhanakan). Status peringatan dihitung dari kejadian di dasbor (BMKG, PVMBG/MAGMA, BNPB); gempa diambil langsung dari BMKG tiap 5 menit. Jalur evakuasi resmi dan lapisan bahaya: layanan peta publik <a href="https://inarisk.bnpb.go.id" target="_blank" rel="noopener">InaRISK BNPB</a> (gis.bnpb.go.id), hanya tersedia untuk daerah yang telah dipetakan BNPB. Titik kumpul, fasilitas, dan ruas jalan bertanda jalur evakuasi: © kontributor <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL) lewat Overpass. Garis rute: perhitungan OSRM/FOSSGIS pada jaringan jalan OSM dari pusat kabupaten/kota ke titik evakuasi terdekat. <b>Ini bukan jalur evakuasi resmi pemerintah</b> dan kelengkapannya bergantung pada pemetaan OSM di tiap daerah; jalur dan titik kumpul resmi ditetapkan BPBD/pemda. Rujuk <a href="https://inarisk.bnpb.go.id" target="_blank" rel="noopener">InaRISK BNPB</a>, <a href="https://inatews.bmkg.go.id" target="_blank" rel="noopener">InaTEWS BMKG</a>, <a href="https://magma.esdm.go.id" target="_blank" rel="noopener">MAGMA PVMBG</a>; saat darurat hubungi 112 atau 117.</p></div>';
-  Array.prototype.forEach.call($("ex-mode").children,function(b){b.onclick=function(){S.mode=b.getAttribute("data-m");Array.prototype.forEach.call(b.parentNode.children,function(x){x.classList.toggle("on",x===b)});restyle();legend()}});
+  '<div class="card ex-src"><h4>Sumber dan batasan</h4><p class="muted sm">Batas provinsi: <a href="https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces" target="_blank" rel="noopener">Indonesia GeoJSON &amp; TopoJSON Maps (38 Provinces)</a>, CC BY 4.0 (disederhanakan). Status peringatan dihitung dari kejadian di dasbor (BMKG, PVMBG/MAGMA, BNPB); gempa diambil langsung dari BMKG tiap 5 menit. Jalur evakuasi resmi dan lapisan bahaya: layanan peta publik <a href="https://inarisk.bnpb.go.id" target="_blank" rel="noopener">InaRISK BNPB</a> (gis.bnpb.go.id), hanya tersedia untuk daerah yang telah dipetakan BNPB. Titik kumpul, fasilitas, dan ruas jalan bertanda jalur evakuasi: © kontributor <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL) lewat Overpass. Garis rute: perhitungan OSRM/FOSSGIS pada jaringan jalan OSM dari pusat kabupaten/kota ke titik evakuasi terdekat. <b>Ini bukan jalur evakuasi resmi pemerintah</b> dan kelengkapannya bergantung pada pemetaan OSM di tiap daerah; jalur dan titik kumpul resmi ditetapkan BPBD/pemda. Rujuk <a href="https://inarisk.bnpb.go.id" target="_blank" rel="noopener">InaRISK BNPB</a>, <a href="https://inatews.bmkg.go.id" target="_blank" rel="noopener">InaTEWS BMKG</a>, <a href="https://magma.esdm.go.id" target="_blank" rel="noopener">MAGMA PVMBG</a>; saat darurat hubungi 112 atau 117.</p><p class="muted sm">Data risiko (mode Risiko RBI 2023 dan profil risiko provinsi): BNPB, <i>Risiko Bencana Indonesia 2023</i> (Pusdatinkom BNPB, Februari 2023, ISBN 978-602-5693-29-8), yang memuat hasil kajian risiko BNPB 2021: jumlah jiwa, nilai aset fisik dan ekonomi, serta luas lingkungan yang terpapar menurut kelas risiko Rendah/Sedang/Tinggi, dan indeks kapasitas daerah. Angka ini gambaran paparan, bukan prediksi kejadian. Buku memakai batas provinsi sebelum pemekaran Papua; untuk provinsi pemekaran Papua angka dihitung dari jumlah kabupaten/kota yang kini termasuk di dalamnya, dan indeks kapasitas mengikuti provinsi induk.</p></div>';
+  Array.prototype.forEach.call($("ex-mode").children,function(b){b.onclick=function(){S.mode=b.getAttribute("data-m");Array.prototype.forEach.call(b.parentNode.children,function(x){x.classList.toggle("on",x===b)});modeChanged()}});
+  $("ex-rbi-hz").onchange=function(){RB.hz=this.value;rbRefresh()};
   $("ex-tl").onchange=toggleTiles;$("ex-bn").onchange=bnapply;$("ex-hz").onchange=bnapply;$("ex-ev").onchange=function(){if(!S.map||!S.evg)return;this.checked?S.map.addLayer(S.evg):S.map.removeLayer(S.evg)};
   $("ex-me").onclick=goMe;$("ex-all").onclick=loadAlerted;$("ex-reset").onclick=function(){select(null,true)};
   $("ex-fs").onclick=function(){var c=$("ex-card"),on=!c.classList.contains("exfs");c.classList.toggle("exfs",on);document.body.classList.toggle("nofs-scroll",on);this.textContent=on?"✕":"⤢";if(S.map)setTimeout(function(){S.map.invalidateSize()},200)};
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("ex-card")&&$("ex-card").classList.contains("exfs"))$("ex-fs").click()});
   banner();side();legend();
+  loadRBI(function(){rbBr();if(S.mode==="rbi")restyle();legend();side()});
 }
 
 /* ---------- Peta ---------- */
@@ -125,10 +127,10 @@ function initMap(){
   setTimeout(function(){m.invalidateSize()},250);
 }
 function sty(i){
-  var al=S.al[i]?S.al[i].lv:0,sel=S.sel===i,fill=S.mode==="alert"?LCOL[al]:P[i].c,bc=sel?"#0f172a":al>=2&&S.mode!=="alert"?LCOL[al]:"#3a3a3a";
+  var al=S.al[i]?S.al[i].lv:0,sel=S.sel===i,fill=S.mode==="alert"?LCOL[al]:S.mode==="rbi"?rcol(i):P[i].c,bc=sel?"#0f172a":al>=2&&S.mode!=="alert"?LCOL[al]:"#3a3a3a";
   return{color:bc,weight:sel?3:al>=2&&S.mode!=="alert"?2.6:.8,opacity:sel?1:.85,fillColor:fill,fillOpacity:S.tiles||S.ov?.5:(S.sel!=null&&!sel?.6:.93)};
 }
-function restyle(){S.lyr.forEach(function(l,i){l.setStyle(sty(i));l.unbindTooltip();var a=S.al[i]||{lv:0,ev:[]};l.bindTooltip("<b>"+esc(P[i].n)+"</b><br>"+LN[a.lv]+(a.ev.length?" · "+a.ev.length+" kejadian":""),{sticky:true,className:"ex-tip"});if(S.sel===i)l.bringToFront()})}
+function restyle(){S.lyr.forEach(function(l,i){l.setStyle(sty(i));l.unbindTooltip();var a=S.al[i]||{lv:0,ev:[]};l.bindTooltip("<b>"+esc(P[i].n)+"</b><br>"+LN[a.lv]+(a.ev.length?" · "+a.ev.length+" kejadian":"")+(S.mode==="rbi"&&window.RBI?"<br>"+esc(hzL(RB.hz))+": "+fJ(rbHi(i))+" jiwa kelas Tinggi":""),{sticky:true,className:"ex-tip"});if(S.sel===i)l.bringToFront()})}
 function labels(){
   if(!S.lbl||!S.map)return;S.lbl.clearLayers();var z=S.map.getZoom(),thr=z<=4.75?1.5:z<=5.5?.5:z<=6.5?.15:0;
   P.forEach(function(g,i){if(g.a<thr&&S.sel!==i)return;var a=S.al[i]?S.al[i].lv:0;
@@ -258,6 +260,102 @@ function userRoute(i){
 }
 
 /* ---------- Panel ---------- */
+/* ---------- Data Risiko Bencana Indonesia (RBI) 2023, BNPB ----------
+   Data dimuat malas dari js/data/rbi2023.js saat peta evakuasi dibuka.
+   Isi: jumlah jiwa / nilai aset / luas lingkungan yang terpapar per kelas risiko (Rendah, Sedang, Tinggi) dan indeks kapasitas daerah. */
+var RBZ=[["multi","Multi bahaya"],["gempa","Gempa bumi"],["tsunami","Tsunami"],["gunungapi","Letusan gunung api"],["banjir","Banjir"],["longsor","Tanah longsor"],["kekeringan","Kekeringan"],["karhutla","Kebakaran hutan & lahan"],["cuaca","Cuaca ekstrem"],["gelombang","Gelombang ekstrem & abrasi"],["bandang","Banjir bandang"],["likuefaksi","Likuefaksi"]];
+var RB={st:0,hz:"multi",cb:[],br:[0,0,0],pc:null,kk:null};
+var RCOL=["#d6dbe1","#fdd9b5","#f9a666","#ec6a3a","#b4281c"];
+function hzI(k){for(var i=0;i<RBZ.length;i++)if(RBZ[i][0]===k)return i;return 0}
+function hzL(k){return RBZ[hzI(k)][1]}
+function loadRBI(cb){
+  if(window.RBI){RB.st=2;if(cb)cb();return}
+  if(cb)RB.cb.push(cb);
+  if(RB.st===1)return;
+  RB.st=1;
+  var sc=document.createElement("script");sc.src="js/data/rbi2023.js";
+  sc.onload=function(){RB.st=window.RBI?2:-1;RB.cb.splice(0).forEach(function(f){f()})};
+  sc.onerror=function(){RB.st=-1;RB.cb.splice(0).forEach(function(f){f()})};
+  document.head.appendChild(sc);
+}
+function pcode(i){
+  if(!RB.pc){RB.pc={};if(window.RG)RG.P.forEach(function(p){RB.pc[norm(p[1])]=p[0]})}
+  return RB.pc[P[i].nm]||null;
+}
+function rbV(i){var c=pcode(i),a=window.RBI&&c&&RBI.P[c];return a?(a[hzI(RB.hz)]||null):null}
+function rbHi(i){var v=rbV(i);return v?v[2]:0}
+function rbBr(){
+  var a=[];for(var i=0;i<P.length;i++){var h=rbHi(i);if(h>0)a.push(h)}
+  a.sort(function(x,y){return x-y});
+  var q=function(f){return a.length?a[Math.min(a.length-1,Math.floor(f*a.length))]:0};
+  RB.br=[q(.25),q(.5),q(.75)];
+}
+function rbCls(i){var h=rbHi(i);if(!(h>0))return 0;var b=RB.br;return 1+(h>=b[0]?1:0)+(h>=b[1]?1:0)+(h>=b[2]?1:0)}
+function rcol(i){return window.RBI?RCOL[rbCls(i)]:RCOL[0]}
+function fJ(n){return Math.round(n).toLocaleString("id-ID")}
+function fSh(n){if(n>=1e6)return(n/1e6).toFixed(n>=1e7?0:1).replace(".",",")+" juta";if(n>=1e3)return Math.round(n/1e3).toLocaleString("id-ID")+" ribu";return String(Math.round(n))}
+function fRp(j){if(j>=1e6)return"Rp "+(j/1e6).toFixed(1).replace(".",",")+" triliun";if(j>=1e3)return"Rp "+(j/1e3).toFixed(1).replace(".",",")+" miliar";return"Rp "+Math.round(j)+" juta"}
+function fHa(h){return h>=1e3?fJ(h)+" ha":(Math.round(h*10)/10).toString().replace(".",",")+" ha"}
+function rbiLegend(){
+  if(!window.RBI)return'<span class="muted">'+(RB.st===-1?"Data RBI 2023 tidak dapat dimuat.":"⏳ Memuat data RBI 2023…")+"</span>";
+  var b=RB.br,t=["Tidak ada paparan kelas Tinggi / tidak dikaji","kurang dari "+fSh(b[0]),fSh(b[0])+" – "+fSh(b[1]),fSh(b[1])+" – "+fSh(b[2]),fSh(b[2])+" atau lebih"];
+  return'<span><b>'+esc(hzL(RB.hz))+"</b> · jiwa terpapar kelas risiko Tinggi:</span>"+t.map(function(x,k){return'<span><i style="background:'+RCOL[k]+'"></i>'+esc(x)+"</span>"}).join("")+'<span class="muted">Sumber: BNPB, Risiko Bencana Indonesia 2023 (kajian risiko 2021)</span>';
+}
+function rbSel(id){return'<select id="'+id+'" class="rb-sel" aria-label="Jenis bahaya">'+RBZ.map(function(h){return'<option value="'+h[0]+'"'+(h[0]===RB.hz?" selected":"")+">"+esc(h[1])+"</option>"}).join("")+"</select>"}
+function rbKab(c){
+  if(!RB.kk){RB.kk={};RG.K.forEach(function(k){RB.kk[k[0]]=k})}
+  var hi=hzI(RB.hz),out=[];
+  Object.keys(RBI.K).forEach(function(kc){
+    if(kc.split(".")[0]!==c)return;var v=RBI.K[kc][hi],k=RB.kk[kc];if(!v||!k)return;
+    var t=v[0]+v[1]+v[2];if(t>0)out.push({k:k,v:v,t:t});
+  });
+  out.sort(function(a,b){return b.v[2]-a.v[2]||b.t-a.t});return out;
+}
+function rbiProfile(i){
+  var h='<h5>Profil risiko bencana · BNPB RBI 2023</h5>';
+  if(!window.RBI)return h+'<p class="muted sm">'+(RB.st===-1?"Data RBI 2023 tidak dapat dimuat (periksa koneksi internet).":"⏳ Memuat data RBI 2023…")+"</p>";
+  var c=pcode(i),pa=c&&RBI.P[c];if(!pa)return h+'<p class="muted sm">Belum ada data RBI 2023 untuk provinsi ini.</p>';
+  var cap=RBI.C[c];
+  if(cap)h+='<p class="sm rb-capl">Kapasitas daerah menghadapi bencana: <b class="rb-cap '+cap[1].toLowerCase()+'">'+esc(cap[1])+"</b> (indeks "+cap[0].toFixed(3).replace(".",",")+" dari 1)</p>";
+  var rows=[];RBZ.forEach(function(z,k){var v=pa[k];if(!v)return;var t=v[0]+v[1]+v[2];if(t>0)rows.push({k:z[0],l:z[1],v:v,t:t})});
+  rows.sort(function(a,b){return b.v[2]-a.v[2]||b.t-a.t});
+  h+='<p class="muted sm">Jiwa terpapar menurut kelas risiko. Pilih satu bahaya untuk rincian dan untuk mewarnai peta.</p><div class="rb-list">'+rows.map(function(r){
+    var t=r.t||1,w=[r.v[0]/t*100,r.v[1]/t*100,r.v[2]/t*100];
+    return'<button class="rb-row'+(r.k===RB.hz?" on":"")+'" data-hz="'+r.k+'"><b>'+esc(r.l)+"</b><small>Tinggi: "+fJ(r.v[2])+" jiwa · Sedang: "+fJ(r.v[1])+" · Rendah: "+fJ(r.v[0])+'</small><span class="rb-bar" role="img" aria-label="Rendah '+Math.round(w[0])+"%, Sedang "+Math.round(w[1])+"%, Tinggi "+Math.round(w[2])+'%"><i class="r" style="width:'+w[0]+'%"></i><i class="s" style="width:'+w[1]+'%"></i><i class="t" style="width:'+w[2]+'%"></i></span></button>';
+  }).join("")+"</div>";
+  if(!rows.length)h+='<p class="muted sm">Tidak ada paparan bencana yang tercatat di provinsi ini pada RBI 2023.</p>';
+  var cur=pa[hzI(RB.hz)];
+  if(cur){
+    h+='<div class="rb-det"><b>'+esc(hzL(RB.hz))+" · rincian paparan</b><div class=\"rb-grid\"><span></span><span>Rendah</span><span>Sedang</span><span>Tinggi</span>"+
+      "<span>Jiwa</span><span>"+fJ(cur[0])+"</span><span>"+fJ(cur[1])+"</span><span>"+fJ(cur[2])+"</span>"+
+      "<span>Aset fisik</span><span>"+fRp(cur[3])+"</span><span>"+fRp(cur[4])+"</span><span>"+fRp(cur[5])+"</span>"+
+      "<span>Ekonomi</span><span>"+fRp(cur[6])+"</span><span>"+fRp(cur[7])+"</span><span>"+fRp(cur[8])+"</span>"+
+      "<span>Lingkungan</span><span>"+fHa(cur[9])+"</span><span>"+fHa(cur[10])+"</span><span>"+fHa(cur[11])+"</span></div></div>";
+    var kb=rbKab(c).filter(function(x){return x.v[2]>0}).slice(0,6);
+    if(kb.length)h+='<h5>Kabupaten/kota dengan jiwa terpapar kelas Tinggi terbanyak · '+esc(hzL(RB.hz))+'</h5><div class="rb-kl">'+kb.map(function(x){return'<button class="rb-kb" data-kc="'+x.k[0]+'"><b>'+esc(x.k[1])+"</b><small>"+fJ(x.v[2])+" jiwa kelas Tinggi ("+Math.round(x.v[2]/x.t*100)+"% dari yang terpapar)</small></button>"}).join("")+"</div>";
+  }else h+='<p class="muted sm">'+esc(hzL(RB.hz))+" tidak dikaji / tidak ada paparan di provinsi ini.</p>";
+  return h+'<p class="muted sm">Sumber: BNPB, Risiko Bencana Indonesia 2023. Angka paparan, bukan prediksi kejadian; kelas risiko dari kajian BNPB 2021. Papua dihitung per kabupaten/kota menurut pembagian provinsi terbaru.</p>';
+}
+function rbTop(){
+  if(!window.RBI)return'<p class="muted sm">'+(RB.st===-1?"Data RBI 2023 tidak dapat dimuat.":"⏳ Memuat data RBI 2023…")+"</p>";
+  var a=[];for(var i=0;i<P.length;i++){var v=rbV(i);if(v&&v[2]>0)a.push([i,v[2],v[0]+v[1]+v[2]])}
+  a.sort(function(x,y){return y[1]-x[1]});
+  return'<h5>Paparan risiko (BNPB RBI 2023)</h5><p class="muted sm">Provinsi dengan jiwa terpapar kelas risiko Tinggi terbanyak:</p>'+rbSel("rb-hz2")+
+   (a.length?'<div class="ex-items">'+a.slice(0,5).map(function(x){return'<button class="ex-it" data-i="'+x[0]+'"><i style="background:'+rcol(x[0])+'"></i><div><b>'+esc(P[x[0]].n)+"</b><small>"+fJ(x[1])+" jiwa kelas Tinggi dari "+fJ(x[2])+" terpapar</small></div></button>"}).join("")+"</div>":'<p class="muted sm">'+esc(hzL(RB.hz))+" tidak dikaji / tidak ada paparan kelas Tinggi.</p>")+
+   '<p class="muted sm">Pilih mode <b>Risiko RBI 2023</b> di atas peta untuk mewarnai seluruh provinsi menurut bahaya ini.</p>';
+}
+function rbRefresh(){var el=$("ex-side"),y=el?el.scrollTop:0;rbBr();restyle();legend();side();if(el)el.scrollTop=y}
+function rbBind(el){
+  Array.prototype.forEach.call(el.querySelectorAll(".rb-row"),function(b){b.onclick=function(){RB.hz=b.getAttribute("data-hz");var s=$("ex-rbi-hz");if(s)s.value=RB.hz;rbRefresh()}});
+  Array.prototype.forEach.call(el.querySelectorAll(".rb-kb"),function(b){b.onclick=function(){var k=RB.kk&&RB.kk[b.getAttribute("data-kc")];if(k&&S.map)S.map.setView([k[2],k[3]],10)}});
+  var s2=$("rb-hz2");if(s2)s2.onchange=function(){RB.hz=this.value;var s=$("ex-rbi-hz");if(s)s.value=RB.hz;rbRefresh()};
+}
+function modeChanged(){
+  var sel=$("ex-rbi-hz");if(sel)sel.hidden=S.mode!=="rbi";
+  if(S.mode==="rbi"&&RB.st!==2)loadRBI(function(){rbBr();restyle();legend();side()});
+  rbBr();restyle();legend();
+}
+
 function banner(){
   var el=$("ex-banner");if(!el)return;
   var hi=0,tot=0,pv=[];S.al.forEach(function(a,i){if(a.lv>=1){tot++;if(a.lv>=2)hi++;pv.push(i)}});
@@ -270,7 +368,7 @@ function banner(){
 }
 function legend(){
   var el=$("ex-leg");if(!el)return;
-  el.innerHTML=(S.mode==="alert"?LN.map(function(n,i){return'<span><i style="background:'+LCOL[i]+'"></i>'+n+"</span>"}).join(""):'<span><i style="background:#ee6a5b"></i>Warna = pembeda wilayah; garis tebal berwarna = peringatan Siaga/Awas</span>')+
+  el.innerHTML=(S.mode==="alert"?LN.map(function(n,i){return'<span><i style="background:'+LCOL[i]+'"></i>'+n+"</span>"}).join(""):S.mode==="rbi"?rbiLegend():'<span><i style="background:#ee6a5b"></i>Warna = pembeda wilayah; garis tebal berwarna = peringatan Siaga/Awas</span>')+
   '<span><i class="ln" style="border-top:4px solid #15803d"></i>Jalur evakuasi (OSM)</span><span><i class="ln" style="border-top:3px dashed #2563eb"></i>Rute jalan ke titik evakuasi</span><span><i class="dt" style="background:#16a34a"></i>Titik kumpul</span><span><i class="dt" style="background:#dc2626"></i>RS</span><span><i class="dt" style="background:#f97316"></i>Pemadam</span><span>🟣 Lapisan resmi BNPB/InaRISK (zoom ≥ 8, hanya daerah yang sudah dipetakan BNPB; simbol mengikuti BNPB)</span><span class="muted">Titik OSM muncul saat zoom ≥ 8</span>';
 }
 function side(){
@@ -278,19 +376,20 @@ function side(){
   if(i==null){
     var L2=[];S.al.forEach(function(a,k){if(a.lv>=1)L2.push(k)});L2.sort(function(a,b){return S.al[b].lv-S.al[a].lv||S.al[b].ev.length-S.al[a].ev.length});
     el.innerHTML='<h4>Provinsi berstatus peringatan</h4>'+(L2.length?'<div class="ex-items">'+L2.map(function(k){var a=S.al[k];return'<button class="ex-it" data-i="'+k+'"><i style="background:'+LCOL[a.lv]+'"></i><div><b>'+esc(P[k].n)+'</b><small>'+LN[a.lv]+" · "+a.ev.length+" kejadian · "+esc(a.ev[0].e.lb)+"</small></div></button>"}).join("")+"</div>":'<p class="muted sm">Tidak ada peringatan aktif pada data real-time yang masuk. Ini bukan jaminan aman; tetap kenali titik evakuasi di daerahmu.</p>')+
-    '<p class="muted sm">Klik provinsi di peta untuk memuat titik kumpul, fasilitas darurat, dan garis jalur evakuasinya.</p><a class="btn" target="_blank" rel="noopener" href="https://inarisk.bnpb.go.id">Buka InaRISK BNPB ↗</a>'+staleNote();
+    '<p class="muted sm">Klik provinsi di peta untuk memuat titik kumpul, fasilitas darurat, dan garis jalur evakuasinya.</p><a class="btn" target="_blank" rel="noopener" href="https://inarisk.bnpb.go.id">Buka InaRISK BNPB ↗</a>'+rbTop()+staleNote();
   }else{
     var a=S.al[i],d=S.data[i],kinds=a.ev.map(function(x){return x.e.k+" "+(x.e.det||"")}).join(" ");
     el.innerHTML='<div class="ex-ph"><h4>'+esc(P[i].n)+'</h4><span class="ex-bd" style="background:'+LCOL[a.lv]+'">'+LN[a.lv]+"</span></div>"+
     (a.ev.length?'<div class="ex-items">'+a.ev.map(function(x){return'<button class="ex-it ev" data-id="'+x.e.id+'"><i style="background:'+LCOL[x.L]+'"></i><div><b>'+esc(x.e.k)+" · "+esc(x.e.lb)+"</b><small>"+esc((x.e.w||"").slice(0,80))+(x.e.tt?" · "+esc(x.e.tt):"")+"</small></div></button>"}).join("")+"</div>":'<p class="muted sm">Tidak ada peringatan aktif untuk provinsi ini pada data real-time.</p>')+
     '<h5>Jalur evakuasi</h5>'+(d?(d.busy?'<p class="muted sm">⏳ '+esc(d.msg)+"</p>":'<p class="muted sm">'+esc(d.msg||"")+"</p>"):'<p class="muted sm">Belum dimuat.</p>')+(d&&d.userMsg?'<p class="sm"><b>'+esc(d.userMsg)+"</b></p>":"")+
     '<div class="ex-acts"><button class="btn green" id="ex-rl">'+(d&&d.done?"Muat ulang":"Muat jalur evakuasi")+'</button><a class="btn" target="_blank" rel="noopener" href="https://inarisk.bnpb.go.id">Buka InaRISK BNPB ↗</a></div><p class="muted sm">Jalur resmi BNPB (lapisan di peta) hanya ada di daerah yang sudah dipetakan BNPB; zoom ke wilayahmu. Jika tidak tampak, wilayahmu belum tersedia di layanan peta BNPB; tanyakan BPBD setempat.</p>'+
-    '<h5>Panduan singkat</h5>'+TIPS.filter(function(t){return t[1].test(kinds)}).concat(a.ev.length?[]:TIPS.slice(0,1)).map(function(t){return'<div class="ex-tip2"><b>'+t[0]+"</b><p>"+t[2]+"</p></div>"}).join("")+
+    rbiProfile(i)+'<h5>Panduan singkat</h5>'+TIPS.filter(function(t){return t[1].test(kinds)}).concat(a.ev.length?[]:TIPS.slice(0,1)).map(function(t){return'<div class="ex-tip2"><b>'+t[0]+"</b><p>"+t[2]+"</p></div>"}).join("")+
     '<p class="muted sm">Panduan umum; ikuti arahan petugas BPBD/BNPB setempat.</p>'+staleNote(i);
     if($("ex-rl"))$("ex-rl").onclick=function(){loadProv(i,true)};
   }
   Array.prototype.forEach.call(el.querySelectorAll(".ex-it:not(.ev)"),function(b){b.onclick=function(){select(+b.getAttribute("data-i"),true)}});
   Array.prototype.forEach.call(el.querySelectorAll(".ex-it.ev"),function(b){b.onclick=function(){openDetail(+b.getAttribute("data-id"))}});
+  rbBind(el);
 }
 function staleNote(i){
   var n=S.stale.filter(function(s){return i==null||s.i===i}).length;

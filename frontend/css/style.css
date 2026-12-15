@@ -2641,8 +2641,9 @@ body.busy { overflow: hidden; }
    (min-width:auto), sehingga kartu melebar melewati layar HP. Perbaikan ini
    memakai minmax(0,1fr) dan min-width:0 agar semua konten ikut lebar layar.
    ========================================================================== */
-img, svg, video, canvas, iframe { max-width: 100%; }
-img, video { height: auto; }
+img, video, iframe { max-width: 100%; }
+/* Leaflet mengatur ukuran svg/canvas/gambar petanya sendiri; jangan dibatasi */
+.leaflet-container svg, .leaflet-container canvas, .leaflet-container img { max-width: none !important; max-height: none !important; }
 
 .app-main, .content-viewport, .view,
 .main-dashboard-grid > *, .detail-grid-layout > *, .about-grid > *,
