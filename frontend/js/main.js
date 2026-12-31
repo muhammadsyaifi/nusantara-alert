@@ -1,7 +1,7 @@
 /* Titik masuk aplikasi: inisialisasi, pemuatan data, loading screen */
 function setMode(){
   var el=$("mode");if(!el)return;
-  el.textContent=MODE=="live"?"Live · "+new Date(META.generated_at||Date.now()).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"Snapshot 29 Okt 2026";
+  el.textContent=MODE=="live"?(META.partial?"Gempa live · ":"Live · ")+new Date(META.generated_at||Date.now()).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):META.cached_at?"Offline · BMKG "+tw(new Date(META.cached_at)):"Arsip 29 Okt 2026";
   el.className="pill "+MODE;
 }
 function renderAll(){drawKpi();drawHero();drawTicker();drawHS();drawSrc();setDate();refresh();setMode();nfBadge();if(window.NAEVAC)NAEVAC.update()}
@@ -13,9 +13,7 @@ try{["aik","aim","aip","aik_openai","aik_gemini","aim_openai","aim_gemini"].forE
   initMap();
   wire();bindNotif();renderAll();
   var live=loadLive().then(function(ok){if(ok)renderAll()});
-  var i=0;
-  function done(){live.then(function(){$("ld").classList.add("out");document.body.classList.remove("busy");document.body.classList.add("ready");setTimeout(function(){$("ld").remove()},1100)})}
-  function st(){var pc=Math.round((i+1)/LS.length*100);$("lbar").style.width=pc+"%";$("ldp").textContent=pc+"%";$("ldr").setAttribute("width",(pc/100*710).toFixed(0));$("ls").textContent=LS[i]+"…";i++;if(i<LS.length)setTimeout(st,450);else setTimeout(done,600)}
-  st();
+  /* tanpa jeda buatan: tampilkan segera */
+  $("ld").remove();document.body.classList.remove("busy");document.body.classList.add("ready");
 })();
-setInterval(function(){loadLive().then(function(ok){if(ok)renderAll()})},CONFIG.REFRESH_MS);
+setInterval(function(){if(document.hidden)return;loadLive().then(function(ok){if(ok)renderAll()})},CONFIG.REFRESH_MS);

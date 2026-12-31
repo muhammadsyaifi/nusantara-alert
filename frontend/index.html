@@ -20,6 +20,8 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/safety.css">
 <link rel="stylesheet" href="css/evac.css">
+<link rel="stylesheet" href="css/perf.css">
+<script>if((navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4||(navigator.connection||{}).saveData)document.documentElement.classList.add("lite")</script>
 </head>
 <body class="busy">
 
@@ -43,7 +45,7 @@
     <div class="sb-top">
       <!-- Logo Resmi Hexagon Sesuai Gambar 1 -->
       <div class="sb-brand" data-v="dash">
-        <img src="img/logo-badge-transparent.png" alt="Logo Resmi Nusantara-Alert" class="sb-logo">
+        <img decoding="async" src="img/logo-badge-transparent.png" alt="Logo Resmi Nusantara-Alert" class="sb-logo">
         <div class="sb-brand-info">
           <span class="sb-name">Nusantara-Alert</span>
           <span class="sb-tagline">Pemantauan Bencana Indonesia</span>
@@ -186,7 +188,6 @@
               <span class="mc-title">Total Kejadian</span>
               <div class="mc-val-line">
                 <b class="mc-val" id="val-total">0</b>
-                <span class="mc-trend trend-up">↑ +12%</span>
               </div>
             </div>
           </div>
@@ -200,7 +201,6 @@
               <span class="mc-title">Gunung Berstatus Siaga</span>
               <div class="mc-val-line">
                 <b class="mc-val" id="val-volcano">0</b>
-                <span class="mc-trend trend-neutral">↑ +0</span>
               </div>
             </div>
           </div>
@@ -214,7 +214,6 @@
               <span class="mc-title">Titik Panas</span>
               <div class="mc-val-line">
                 <b class="mc-val" id="val-hotspot">0</b>
-                <span class="mc-trend trend-up">↑ +8%</span>
               </div>
             </div>
           </div>
@@ -228,7 +227,6 @@
               <span class="mc-title">Peringatan Cuaca Aktif</span>
               <div class="mc-val-line">
                 <b class="mc-val" id="val-weather">0</b>
-                <span class="mc-trend trend-up">↑ +1</span>
               </div>
             </div>
           </div>
@@ -386,7 +384,7 @@
         <div class="about-grid">
           <div class="card about-main-card">
             <div class="about-hero-logo">
-              <img src="img/logo-badge-transparent.png" alt="Logo Nusantara-Alert" style="width:110px;height:auto;">
+              <img decoding="async" src="img/logo-badge-transparent.png" alt="Logo Nusantara-Alert" style="width:110px;height:auto;">
               <div>
                 <h2>Nusantara-Alert</h2>
                 <p>Portal Sistem Informasi & Pemantauan Bencana Indonesia</p>
@@ -421,24 +419,24 @@
   </div>
 </div>
 
-<script src="js/config.js"></script>
-<script src="js/state.js"></script>
-<script src="js/data/snapshot.js"></script>
-<script src="js/data/indonesia-map.js"></script>
-<script src="js/api.js"></script>
-<script src="js/live-bmkg.js"></script>
-<script src="js/map-leaflet.js"></script>
-<script src="js/map-google.js"></script>
-<script src="js/map-indo.js"></script>
-<script src="js/map.js"></script>
-<script src="js/explain.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/notif.js"></script>
-<script src="js/data/regions.js"></script>
-<script src="js/data/provinces-geo.js"></script>
-<script src="js/safety.js"></script>
-<script src="js/evac.js"></script>
-<script src="js/waspada.js"></script>
-<script src="js/main.js"></script>
+<script defer src="js/config.js"></script>
+<script defer src="js/state.js"></script>
+<script defer src="js/data/snapshot.js"></script>
+<script defer src="js/data/indonesia-map.js"></script>
+<script defer src="js/api.js"></script>
+<script defer src="js/live-bmkg.js"></script>
+<script defer src="js/map-leaflet.js"></script>
+<script defer src="js/map-google.js"></script>
+<script defer src="js/map-indo.js"></script>
+<script defer src="js/map.js"></script>
+<script defer src="js/explain.js"></script>
+<script defer src="js/ui.js"></script>
+<script defer src="js/notif.js"></script>
+<script defer src="js/data/regions.js"></script>
+<script defer src="js/data/provinces-geo.js"></script>
+<script defer src="js/safety.js"></script>
+<script defer src="js/evac.js"></script>
+<script defer src="js/waspada.js"></script>
+<script defer src="js/main.js"></script>
 </body>
 </html>

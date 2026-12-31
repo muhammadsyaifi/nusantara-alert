@@ -69,6 +69,7 @@ function closeSidebar() {
 
 function countUp(el) {
   var to = +el.getAttribute("data-n"), t0 = null, d = 900;
+  if (isNaN(to)) { el.textContent = el.getAttribute("data-n"); return; }
   function f(t) {
     if (t0 === null) t0 = t;
     var p = Math.min(1, (t - t0) / d);
@@ -83,7 +84,7 @@ function countUp(el) {
 function drawStatsCards() {
   var total = EV.length;
   var volcano = cnt("Gunung api");
-  var hot = HOT.length || (MODE === "live" ? 0 : 1842);
+  var hot = HOT.length || "–"; /* tanpa backend/FIRMS: tidak ada angka */
   var weather = cnt("Cuaca ekstrem");
 
   var setN = function(id, val) {
@@ -562,7 +563,7 @@ function wire() {
     };
   }
 
-  window.addEventListener("resize", function() { mapResize(); });
+  var rz; window.addEventListener("resize", function() { clearTimeout(rz); rz = setTimeout(mapResize, 200); }, { passive: true });
   window.addEventListener("orientationchange", function() {
     setTimeout(mapResize, 200);
   });

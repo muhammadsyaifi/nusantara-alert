@@ -17,15 +17,22 @@ function grab(f){
     var g=j&&j.Infogempa&&j.Infogempa.gempa;if(!g)return[];return(Array.isArray(g)?g:[g]).map(one).filter(Boolean);
   });
 }
+function cached(){
+  try{var c=JSON.parse(localStorage.getItem("na_q"));if(!c||!c.l.length)return false;
+    var rest=EV.filter(function(e){return e.k!=="Gempa bumi"});
+    EV.length=0;c.l.forEach(function(e){e.d=new Date(e.d);e.c=e.c||RC.Kuning});c.l.concat(rest).forEach(function(e,i){e.id=i+1;EV.push(e)});
+    MODE="snapshot";META={cached_at:c.t};return true}catch(x){return false}
+}
 function liveBMKG(){
   return Promise.all(FILES.map(function(f){return grab(f).catch(function(){return null})})).then(function(R){
     var ok=R.filter(function(x){return x}),seen={},list=[];
-    if(!ok.length)return false;
+    if(!ok.length)return cached();
     ok.forEach(function(a){a.forEach(function(e){var k=e.d.getTime()+"|"+e.y+"|"+e.x;if(!seen[k]){seen[k]=1;list.push(e)}})});
     if(!list.length)return false;
     list.sort(function(a,b){return b.d-a.d});
     var rest=EV.filter(function(e){return e.k!=="Gempa bumi"});
     EV.length=0;list.concat(rest).forEach(function(e,i){e.id=i+1;EV.push(e)});
+    try{localStorage.setItem("na_q",JSON.stringify({t:Date.now(),l:list}))}catch(x){}
     MODE="live";META={generated_at:new Date().toISOString(),partial:true,note:"Gempa: BMKG langsung dari browser. Lainnya: cuplikan."};
     return true;
   });
